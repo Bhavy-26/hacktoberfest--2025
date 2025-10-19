@@ -1,0 +1,74 @@
+| Method     | Purpose                             | Returns   | Typical use                 |
+| ---------- | ----------------------------------- | --------- | --------------------------- |
+| `map()`    | Transform each element              | New array | Convert or modify all items |
+| `filter()` | Keep only some elements             | New array | Remove unwanted items       |
+| `reduce()` | Combine all elements into one value | Any value | Sum, product, object, etc.  |
+
+
+arr.map(function(element, index, array) {
+  // return transformed value
+}, thisArg);
+
+element → current value being processed
+index → position in array
+array → the original array
+thisArg (optional) → value to use as this inside the callback
+
+example using map
+
+const numbers = [1, 2, 3, 4];
+
+// Double each number
+const doubled = numbers.map(num => num * 2);
+
+console.log(doubled); // [2, 4, 6, 8]
+console.log(numbers); // [1, 2, 3, 4] (unchanged)
+
+=============================================================================================================
+
+arr.filter(function(element, index, array) {
+  // return true to keep element, false to discard
+}, thisArg);
+
+example using filter
+
+const ages = [12, 25, 17, 30, 15];
+
+// Keep only adults (18+)
+const adults = ages.filter(age => age >= 18);
+
+console.log(adults); // [25, 30]
+
+================================================================================================================
+
+
+arr.reduce(function(accumulator, currentValue, index, array) {
+  // return new accumulator value
+}, initialValue);
+
+
+accumulator → the running total or “result so far”
+currentValue → current element
+initialValue → (optional) start value for the accumulator
+
+
+const numbers = [1, 2, 3, 4];
+
+const sum = numbers.reduce((acc, curr) => acc + curr, 0);
+
+console.log(sum); // 10
+
+===============================================================================================================
+
+
+const numbers = [1, 2, 3, 4, 5, 6];
+
+// 1️⃣ Double numbers
+// 2️⃣ Keep only those > 5
+// 3️⃣ Sum them up
+const result = numbers
+  .map(n => n * 2)
+  .filter(n => n > 5)
+  .reduce((sum, n) => sum + n, 0);
+
+console.log(result); // 30
